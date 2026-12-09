@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index.js" }],
+  "functions": {
+    "api/index.js": { "maxDuration": 30 }
+  },
+  "crons": [
+    { "path": "/api/cron/reconcile", "schedule": "0 0 * * *" },
+    { "path": "/api/cron/webhook-retries", "schedule": "0 0 * * *" }
+  ]
+}
